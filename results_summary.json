@@ -1,0 +1,146 @@
+{
+  "BoW + LogisticRegression": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "time_sec": 0.1191,
+    "confusion_matrix": [
+      [
+        720,
+        0
+      ],
+      [
+        0,
+        480
+      ]
+    ]
+  },
+  "BoW + SVM": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "time_sec": 0.1712,
+    "confusion_matrix": [
+      [
+        720,
+        0
+      ],
+      [
+        0,
+        480
+      ]
+    ]
+  },
+  "TF-IDF + LogisticRegression": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "time_sec": 0.1389,
+    "confusion_matrix": [
+      [
+        720,
+        0
+      ],
+      [
+        0,
+        480
+      ]
+    ]
+  },
+  "TF-IDF + SVM": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "time_sec": 0.1354,
+    "confusion_matrix": [
+      [
+        720,
+        0
+      ],
+      [
+        0,
+        480
+      ]
+    ]
+  },
+  "Word2Vec + LogisticRegression": {
+    "accuracy": 0.995833,
+    "precision": 1.0,
+    "recall": 0.989583,
+    "f1": 0.994764,
+    "time_sec": 1.9981,
+    "confusion_matrix": [
+      [
+        720,
+        0
+      ],
+      [
+        5,
+        475
+      ]
+    ],
+    "method_note": "LSA proxy (TruncatedSVD 200d on TF-IDF) \u2014 install gensim for real Word2Vec"
+  },
+  "GloVe + SVM": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "time_sec": 3.1468,
+    "confusion_matrix": [
+      [
+        720,
+        0
+      ],
+      [
+        0,
+        480
+      ]
+    ],
+    "method_note": "log-PPMI + SVD proxy (300d) \u2014 set GLOVE_PATH for real GloVe"
+  },
+  "BERT + Classifier": {
+    "accuracy": null,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "time_sec": null,
+    "confusion_matrix": null,
+    "method_note": "Requires: pip install transformers torch"
+  },
+  "_crossval_tfidf_svm": {
+    "fold_f1_scores": [
+      0.997912,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mean_f1": 0.999582,
+    "std_f1": 0.000835
+  },
+  "_dataset_info": {
+    "file": "cricket_sarcasm_combined.csv",
+    "total_rows": 6000,
+    "train_size": 4800,
+    "test_size": 1200,
+    "label_counts": {
+      "genuine": 3600,
+      "sarcastic": 2400
+    },
+    "test_size_ratio": 0.2,
+    "seed": 42,
+    "preprocessing": [
+      "lowercase",
+      "remove URLs",
+      "remove @mentions, keep #hashtag words",
+      "remove punctuation and emojis",
+      "remove stopwords (custom 70-word list)",
+      "suffix stemming (ing/tion/ed/ly)"
+    ]
+  }
+}
